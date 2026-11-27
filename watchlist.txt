@@ -1,0 +1,7 @@
+# Watchlist — one US ticker per line.
+# Lines starting with # are comments. Blank lines are ignored.
+# Edit this file to track your own symbols, e.g. AAPL, MSFT, SPY.
+# 这是示例清单：每行一个美股代码，# 开头为注释行，可自由增删。
+AAPL
+MSFT
+SPY

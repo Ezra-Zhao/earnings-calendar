@@ -1,0 +1,47 @@
+name: Earnings calendar
+
+on:
+  schedule:
+    # Mondays 13:00 UTC — refresh the next-30-days calendar weekly.
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Generate the earnings calendar
+        run: python3 earnings.py
+
+      - name: Commit the calendar if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calendar.md earnings.ics
+          if git diff --cached --quiet; then
+            echo "No calendar changes to commit."
+          else
+            git commit -m "Update earnings calendar"
+            git push
+          fi
+
+      # Optional: open an Issue when a watchlist company reports within
+      # 3 days. Off by default. To enable, set the repository variable
+      # CREATE_REMINDER_ISSUE to "true" (Settings -> Secrets and
+      # variables -> Actions -> Variables). reminder.md only exists
+      # when something is due within 3 days.
+      - name: Open a reminder issue (optional, off by default)
+        if: vars.CREATE_REMINDER_ISSUE == 'true' && hashFiles('reminder.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Earnings within 3 days" \
+            --body-file reminder.md
