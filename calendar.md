@@ -1,6 +1,6 @@
 # Earnings calendar — next 30 days
 
-Generated: 2026-12-07 21:47 ET · Window: 2026-12-07 → 2027-01-06 · Watchlist: AAPL, MSFT, SPY
+Generated: 2026-12-15 05:33 ET · Window: 2026-12-15 → 2027-01-14 · Watchlist: AAPL, MSFT, SPY
 
 Data source: Nasdaq earnings calendar (unofficial public endpoint). Dates are tentative — companies reschedule; always confirm on the company's investor-relations page.
 
